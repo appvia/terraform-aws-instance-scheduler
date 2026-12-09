@@ -6,7 +6,7 @@ AWSTemplateFormatVersion: 2010-09-09
 %{ if enable_macro ~}
 Transform: ${ macro_name }
 %{ endif ~}
-Description: (SO0030) instance-scheduler-on-aws v3.2.15
+Description: (SO0030) instance-scheduler-on-aws v3.2.16
 Metadata:
   AWS::CloudFormation::Interface:
     ParameterLabels:
@@ -54,7 +54,7 @@ Metadata:
         default: Orchestrator Memory size (MB)
     ParameterGroups:
       - Label:
-          default: Infrastructure (v3.2.15)
+          default: Infrastructure (v3.2.16)
         Parameters:
           - Namespace
           - UsingAWSOrganizations
@@ -1069,13 +1069,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
       Description: Custom Resource Provider used to generate unique UUIDs for solution deployments
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           UUID_KEY: /Solutions/instance-scheduler-on-aws/UUID/
           STACK_ID:
             Ref: AWS::StackId
@@ -1104,7 +1104,7 @@ Resources:
       - MetricsGeneratorRole83735CC4
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/MetricsUuidGenerator/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -1311,13 +1311,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
       Description: Forwards InstanceScheduler Error/Warning logs to SNS
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           SNS_NOTIFICATION_TOPIC:
             Ref: InstanceSchedulerSnsTopic
       Handler: instance_scheduler.handler.log_forwarding.handle_log_event
@@ -1343,7 +1343,7 @@ Resources:
       - SnsLogForwarderRole9D82E3A7
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/SnsLogForwarder/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -1439,13 +1439,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
-      Description: spoke account registration handler, version v3.2.15
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
+      Description: spoke account registration handler, version v3.2.16
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           CONFIG_TABLE:
             Ref: ConfigTable
           REGISTRY_TABLE:
@@ -1521,7 +1521,7 @@ Resources:
       - SpokeRegistrationRole0E2E4D3E
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/SpokeRegistrationHandler/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -1872,13 +1872,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
       Description: Custom Resource for creating regional event rules for tagging resources.
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           TAGGING_EVENT_RULE_ROLE_ARN:
             Fn::GetAtt:
               - ResourceRegistrationHubTagEventForwardingRole81ECC265
@@ -1900,7 +1900,7 @@ Resources:
               - ""
               - - IS-Tagging-
                 - Ref: Namespace
-          VERSION: v3.2.15
+          VERSION: v3.2.16
           SCHEDULE_TAG_KEY:
             Ref: TagName
           REGIONAL_EVENT_BUS_NAME:
@@ -1929,7 +1929,7 @@ Resources:
       - ResourceRegistrationCreateRegionalEventRulesLambdaRole7F7A057A
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistration/CreateRegionalEventRulesLambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -2018,7 +2018,7 @@ Resources:
           - Arn
       regions:
         Ref: Regions
-      version: v3.2.15
+      version: v3.2.16
       scheduleTagKey:
         Ref: TagName
       namespace:
@@ -2471,13 +2471,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
       Description: Custom Resource Provider used for region registration
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           HUB_ACCOUNT_ID:
             Ref: AWS::AccountId
           STACK_ID:
@@ -2529,7 +2529,7 @@ Resources:
       - ResourceRegistrationRegionRegistrationLambdaRoleB05DE28F
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistration/RegionRegistrationCustomResourceLambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -2542,13 +2542,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
       Description: Custom Resource lambda to wait and confirm region registrations.
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           HUB_ACCOUNT_ID:
             Ref: AWS::AccountId
           STACK_ID:
@@ -2600,7 +2600,7 @@ Resources:
       - ResourceRegistrationRegionRegistrationWaitingLambdaRoleD5212527
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistration/RegionRegistrationWaitLambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -2682,7 +2682,7 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/e16ffb3b34af185b8b30c88fdb19faa13b6c42bb38580485c4e84b384ee48b63.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/5c9fd00ba20b9f0f8161f2bd2ccae0f9c29df2b76d34155b8bf281abc354adc8.zip
       Description: AWS CDK resource provider framework - onEvent (instance-scheduler-on-aws/ResourceRegistration/CustomResourceProvider)
       Environment:
         Variables:
@@ -2711,7 +2711,7 @@ Resources:
       - ResourceRegistrationCustomResourceProviderframeworkonEventServiceRole10EAF63B
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistration/CustomResourceProvider/framework-onEvent/Resource
-      aws:asset:path: asset.e16ffb3b34af185b8b30c88fdb19faa13b6c42bb38580485c4e84b384ee48b63
+      aws:asset:path: asset.5c9fd00ba20b9f0f8161f2bd2ccae0f9c29df2b76d34155b8bf281abc354adc8
       aws:asset:is-bundled: false
       aws:asset:property: Code
       guard:
@@ -2789,7 +2789,7 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/e16ffb3b34af185b8b30c88fdb19faa13b6c42bb38580485c4e84b384ee48b63.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/5c9fd00ba20b9f0f8161f2bd2ccae0f9c29df2b76d34155b8bf281abc354adc8.zip
       Description: AWS CDK resource provider framework - isComplete (instance-scheduler-on-aws/ResourceRegistration/CustomResourceProvider)
       Environment:
         Variables:
@@ -2816,7 +2816,7 @@ Resources:
       - ResourceRegistrationCustomResourceProviderframeworkisCompleteServiceRole425E0222
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistration/CustomResourceProvider/framework-isComplete/Resource
-      aws:asset:path: asset.e16ffb3b34af185b8b30c88fdb19faa13b6c42bb38580485c4e84b384ee48b63
+      aws:asset:path: asset.5c9fd00ba20b9f0f8161f2bd2ccae0f9c29df2b76d34155b8bf281abc354adc8
       aws:asset:is-bundled: false
       aws:asset:property: Code
       guard:
@@ -2894,7 +2894,7 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/e16ffb3b34af185b8b30c88fdb19faa13b6c42bb38580485c4e84b384ee48b63.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/5c9fd00ba20b9f0f8161f2bd2ccae0f9c29df2b76d34155b8bf281abc354adc8.zip
       Description: AWS CDK resource provider framework - onTimeout (instance-scheduler-on-aws/ResourceRegistration/CustomResourceProvider)
       Environment:
         Variables:
@@ -2921,7 +2921,7 @@ Resources:
       - ResourceRegistrationCustomResourceProviderframeworkonTimeoutServiceRole47835E8A
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistration/CustomResourceProvider/framework-onTimeout/Resource
-      aws:asset:path: asset.e16ffb3b34af185b8b30c88fdb19faa13b6c42bb38580485c4e84b384ee48b63
+      aws:asset:path: asset.5c9fd00ba20b9f0f8161f2bd2ccae0f9c29df2b76d34155b8bf281abc354adc8
       aws:asset:is-bundled: false
       aws:asset:property: Code
       guard:
@@ -3032,7 +3032,7 @@ Resources:
           - Arn
       regions:
         Ref: Regions
-      version: v3.2.15
+      version: v3.2.16
     DependsOn:
       - DynamoDbTableDeploymentGate
       - IamPolicyDeploymentGate
@@ -3131,13 +3131,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
       Description: Handles tag events for registration updates of managed resources
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           CONFIG_TABLE:
             Ref: ConfigTable
           REGISTRY_TABLE:
@@ -3197,7 +3197,7 @@ Resources:
       - ResourceRegistrationResourceRegistrationLambdaRole536BBF3F
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResourceRegistrationLambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -3313,15 +3313,15 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
-      Description: CLI and CFN schedule manager for Instance Scheduler version v3.2.15
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
+      Description: CLI and CFN schedule manager for Instance Scheduler version v3.2.16
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
           ISSUES_TOPIC_ARN:
             Ref: InstanceSchedulerSnsTopic
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           DEFAULT_TIMEZONE:
             Ref: DefaultTimezone
           ENABLE_AWS_ORGANIZATIONS:
@@ -3338,7 +3338,7 @@ Resources:
               - "True"
               - "False"
           SOLUTION_ID: SO0030
-          SOLUTION_VERSION: v3.2.15
+          SOLUTION_VERSION: v3.2.16
           SCHEDULING_INTERVAL_MINUTES:
             Ref: SchedulerFrequency
           METRICS_UUID:
@@ -3377,7 +3377,7 @@ Resources:
       - MainLambdaRole500DC55A
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/scheduler-lambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -3513,8 +3513,8 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
-      Description: Handles EC2 resizing requests, version v3.2.15
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
+      Description: Handles EC2 resizing requests, version v3.2.16
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
@@ -3523,7 +3523,7 @@ Resources:
             Ref: ConfigTable
           REGISTRY_TABLE:
             Ref: ResourceRegistryC5838BF9
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           STACK_NAME:
             Ref: AWS::StackName
           STACK_ID:
@@ -3558,7 +3558,7 @@ Resources:
               - "True"
               - "False"
           SOLUTION_ID: SO0030
-          SOLUTION_VERSION: v3.2.15
+          SOLUTION_VERSION: v3.2.16
           SCHEDULING_INTERVAL_MINUTES:
             Ref: SchedulerFrequency
           METRICS_UUID:
@@ -3592,7 +3592,7 @@ Resources:
       - Ec2ResizeRequestHandlerRoleC503C8DF
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/ResizeRequestHandlerLambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -3761,8 +3761,8 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
-      Description: Handles scheduling requests for Instance Scheduler on AWS, version v3.2.15
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
+      Description: Handles scheduling requests for Instance Scheduler on AWS, version v3.2.16
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
@@ -3773,7 +3773,7 @@ Resources:
             Ref: ResourceRegistryC5838BF9
           MAINT_WINDOW_TABLE:
             Ref: MaintenanceWindowTable
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           STACK_ID:
             Ref: AWS::StackId
           RESIZE_REQUEST_SQS_URL:
@@ -3829,7 +3829,7 @@ Resources:
               - "True"
               - "False"
           SOLUTION_ID: SO0030
-          SOLUTION_VERSION: v3.2.15
+          SOLUTION_VERSION: v3.2.16
           SCHEDULING_INTERVAL_MINUTES:
             Ref: SchedulerFrequency
           METRICS_UUID:
@@ -3864,7 +3864,7 @@ Resources:
       - schedulingRequestHandlerRoleD87803EB
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/schedulingRequestHandlerLambda/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -4117,13 +4117,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
-      Description: scheduling orchestrator for Instance Scheduler on AWS, version v3.2.15
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
+      Description: scheduling orchestrator for Instance Scheduler on AWS, version v3.2.16
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           CONFIG_TABLE:
             Ref: ConfigTable
           REGISTRY_TABLE:
@@ -4156,7 +4156,7 @@ Resources:
       - SchedulingOrchestratorRoleAD0FF7B1
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/SchedulingOrchestrator/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -4297,13 +4297,13 @@ Resources:
       Code:
         S3Bucket:
           Fn::Sub: solutions-$${AWS::Region}
-        S3Key: instance-scheduler-on-aws/v3.2.15/c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185.zip
-      Description: metrics gatherer for Instance Scheduler on AWS, version v3.2.15
+        S3Key: instance-scheduler-on-aws/v3.2.16/9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1.zip
+      Description: metrics gatherer for Instance Scheduler on AWS, version v3.2.16
       Environment:
         Variables:
           POWERTOOLS_SERVICE_NAME: instance-scheduler
           POWERTOOLS_LOG_LEVEL: INFO
-          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.15
+          USER_AGENT_EXTRA: AwsSolution/SO0030/v3.2.16
           CONFIG_TABLE:
             Ref: ConfigTable
           REGISTRY_TABLE:
@@ -4337,7 +4337,7 @@ Resources:
               - "True"
               - "False"
           SOLUTION_ID: SO0030
-          SOLUTION_VERSION: v3.2.15
+          SOLUTION_VERSION: v3.2.16
           SCHEDULING_INTERVAL_MINUTES:
             Ref: SchedulerFrequency
           METRICS_UUID:
@@ -4371,7 +4371,7 @@ Resources:
       - HeartbeatMetricsReporterRole9FB59405
     Metadata:
       aws:cdk:path: instance-scheduler-on-aws/HeartbeatMetricsReporter/Resource
-      aws:asset:path: asset.c250a3e6cbc3254dde9ff325f9620daecd1007db263036f1cc8f32dff03dc185
+      aws:asset:path: asset.9e22206db3478d9d174b9b005f2dbf5ef1afadac57953bb3578ac2059a5036b1
       aws:asset:is-bundled: true
       aws:asset:property: Code
       guard:
@@ -4456,7 +4456,7 @@ Resources:
   MetricsGathererEventRule82CDB21C:
     Type: AWS::Events::Rule
     Properties:
-      Description: Instance Scheduler - Rule to trigger heartbeat metrics function version v3.2.15
+      Description: Instance Scheduler - Rule to trigger heartbeat metrics function version v3.2.16
       ScheduleExpression: rate(1 day)
       State:
         Fn::If:
@@ -4491,7 +4491,7 @@ Resources:
   SchedulerEventRuleDD9A6B32:
     Type: AWS::Events::Rule
     Properties:
-      Description: Instance Scheduler - Rule to trigger instance for scheduler function version v3.2.15
+      Description: Instance Scheduler - Rule to trigger instance for scheduler function version v3.2.16
       ScheduleExpression:
         Fn::FindInMap:
           - CronExpressionsForSchedulingIntervals
@@ -4777,7 +4777,7 @@ Resources:
       DashboardBody:
         Fn::Join:
           - ""
-          - - '{"start":"-P7D","periodOverride":"inherit","widgets":[{"type":"text","width":24,"height":1,"x":0,"y":0,"properties":{"markdown":"# Overview"}},{"type":"metric","width":6,"height":4,"x":0,"y":1,"properties":{"view":"singleValue","title":"Controlled EC2 Instances","region":"'
+          - - '{"start":"-P7D","periodOverride":"inherit","widgets":[{"type":"text","width":24,"height":1,"x":0,"y":0,"properties":{"markdown":"# Overview","background":"transparent"}},{"type":"metric","width":6,"height":4,"x":0,"y":1,"properties":{"view":"singleValue","title":"Controlled EC2 Instances","region":"'
             - Ref: AWS::Region
             - '","sparkline":true,"metrics":[[{"label":"Controlled EC2 Instances","color":"#1f77b4","expression":"SUM(SEARCH(''{\"'
             - Ref: AWS::StackName
@@ -4922,7 +4922,7 @@ Resources:
                 - Ref: SchedulerFrequency
             - ') * '
             - Ref: SchedulerFrequency
-            - ' / 60","period":2592000}]],"yAxis":{},"legend":{"position":"right"},"setPeriodToTimeRange":true,"stat":"Sum"}},{"type":"text","width":24,"height":1,"x":0,"y":13,"properties":{"markdown":"# Running Resources"}},{"type":"metric","width":24,"height":6,"x":0,"y":14,"properties":{"view":"timeSeries","title":"Running Resources","region":"'
+            - ' / 60","period":2592000}]],"yAxis":{},"legend":{"position":"right"},"setPeriodToTimeRange":true,"stat":"Sum"}},{"type":"text","width":24,"height":1,"x":0,"y":13,"properties":{"markdown":"# Running Resources","background":"transparent"}},{"type":"metric","width":24,"height":6,"x":0,"y":14,"properties":{"view":"timeSeries","title":"Running Resources","region":"'
             - Ref: AWS::Region
             - '","metrics":[[{"label":"EC2","color":"#1f77b4","expression":"SUM(SEARCH(''{\"'
             - Ref: AWS::StackName
@@ -4973,7 +4973,7 @@ Resources:
                 - MetricsSchedulingIntervalToSeconds
                 - MinutesToSeconds
                 - Ref: SchedulerFrequency
-            - )"}]],"yAxis":{"left":{"showUnits":false,"min":0}},"legend":{"position":"bottom"}}},{"type":"text","width":24,"height":1,"x":0,"y":26,"properties":{"markdown":"# Lambda"}},{"type":"metric","width":12,"height":6,"x":0,"y":27,"properties":{"view":"timeSeries","title":"Lambda Duration (P99)","region":"
+            - )"}]],"yAxis":{"left":{"showUnits":false,"min":0}},"legend":{"position":"bottom"}}},{"type":"text","width":24,"height":1,"x":0,"y":26,"properties":{"markdown":"# Lambda","background":"transparent"}},{"type":"metric","width":12,"height":6,"x":0,"y":27,"properties":{"view":"timeSeries","title":"Lambda Duration (P99)","region":"
             - Ref: AWS::Region
             - '","metrics":[["AWS/Lambda","Duration","FunctionName","'
             - Ref: SchedulingOrchestratorBB4C4C5A
